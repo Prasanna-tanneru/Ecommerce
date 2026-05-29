@@ -2,7 +2,7 @@ import dayjs from "dayjs";
 import { formatMoney } from "../../utils/money";
 import { DeliverOptions } from "./DeliveryOptions";
 
-export function OrderSummary({cart,deliveryOptions})
+export function OrderSummary({cart,deliveryOptions,loadCart})
 {
     return(
           <div className="order-summary">
@@ -40,7 +40,7 @@ export function OrderSummary({cart,deliveryOptions})
                     </span>
                     </div>
                 </div>
-                <DeliverOptions cartItem={cartItem} deliveryOptions={deliveryOptions}/>
+                <DeliverOptions cartItem={cartItem} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
 
                
                 </div>

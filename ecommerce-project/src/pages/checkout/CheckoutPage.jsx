@@ -1,31 +1,37 @@
 import './checkout-header.css';
 import './CheckoutPage.css';
 
-import { useEffect, useState } from 'react';
+import {  useEffect, useState } from 'react';
 import axios from 'axios';
 import { OrderSummary } from './OrderSummary';
 import { PaymentSummary } from './PaymentSummary';
 
 
 
-function CheckoutPage({cart})
+function CheckoutPage({cart,loadCart})
 {
     const [deliveryOptions,setDeliveryOptions] = useState([]);
     const [paymentSummary, setPaymentSummary] = useState(null);
     
     useEffect(() => {
+        const fetchCheckoutData=async()=>{
+            let response=axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
+            setDeliveryOptions((await response).data);
+            axios.get('/api/payment-summary')
+     
         
-        axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
-        .then((response) => {
-            setDeliveryOptions(response.data);
-        });
+        };
+        fetchCheckoutData();
+        
     }, []);
-    useEffect(() => {
-        axios.get('/api/payment-summary')
-        .then((response) => {
+    useEffect(()=>{
+        const fetchPaymentSummary=async()=>{
+         const response=await axios.get('/api/payment-summary');
             setPaymentSummary(response.data);
-        });
-    }, []);
+        };
+        fetchPaymentSummary();
+    },[cart]);
+   
 
     
 
@@ -58,7 +64,7 @@ function CheckoutPage({cart})
         <div className="page-title">Review your order</div>
 
         <div className="checkout-grid">
-        <OrderSummary cart={cart} deliveryOptions={deliveryOptions}/>
+        <OrderSummary cart={cart} deliveryOptions={deliveryOptions} loadCart={loadCart}/>
         <PaymentSummary paymentSummary={paymentSummary}/>
         </div>
         </div>
