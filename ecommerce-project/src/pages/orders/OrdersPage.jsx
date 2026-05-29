@@ -4,9 +4,12 @@ import {Header} from '../../components/Header';
 import './OrdersPage.css';
 import dayjs from 'dayjs';
 import {formatMoney} from '../../utils/money';
+
+ 
 function OrdersPage({cart})
 {
   const [orders, setOrders] = useState([]);
+  
 
   useEffect(() => {
     axios.get('/api/orders?expand=products')
@@ -14,6 +17,7 @@ function OrdersPage({cart})
         setOrders(response.data);
       });
   }, []);
+  
 
 
     return(
@@ -77,8 +81,10 @@ function OrdersPage({cart})
             </div>
 
             <div class="product-actions">
-              <a href="/tracking">
-                <button class="track-package-button button-secondary">
+              <a href={`/tracking/${order.id}/${orderproduct.product.id}`}>
+                <button class="track-package-button button-secondary"
+               
+                >
                   Track package
                 </button>
               </a>
