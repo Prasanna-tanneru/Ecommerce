@@ -14,6 +14,7 @@ function CheckoutPage({cart})
     const [paymentSummary, setPaymentSummary] = useState(null);
     
     useEffect(() => {
+        
         axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
         .then((response) => {
             setDeliveryOptions(response.data);
