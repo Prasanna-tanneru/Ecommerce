@@ -3,17 +3,23 @@ import { useState } from "react";
 import { formatMoney } from "../../utils/money";
 export function Product({product,loadCart}){
     const [quantity,setQuantity]=useState(1);
+    const [message,setMessage]=useState('')
     const addToCart=async() =>{
                 await axios.post('/api/cart-items',{
                     productId:product.id,
                     quantity
                 });
+                setMessage(`✔ added`);
+                 setTimeout(() => {
+                    setMessage('');
+                }, 1500);
                 await loadCart();
             };
             const selectQuantity=(event)=>{
                     const quantitySelected=Number(event.target.value);
                     setQuantity(quantitySelected);
                 }
+        
 
 
     return(
@@ -60,7 +66,13 @@ export function Product({product,loadCart}){
                 <img src="images/icons/checkmark.png" />
                 Added
             </div>
-
+            {message && (
+                <div className="add-to-cart">
+                    <span style={{color:"green"}}>
+                        {message}
+                    </span>
+                    </div>
+            )}
             <button className="add-to-cart-button button-primary"
             onClick={addToCart}>
                 Add to Cart

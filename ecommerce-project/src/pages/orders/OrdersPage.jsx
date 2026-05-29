@@ -4,20 +4,17 @@ import {Header} from '../../components/Header';
 import './OrdersPage.css';
 import dayjs from 'dayjs';
 import {formatMoney} from '../../utils/money';
-function OrdersPage({cart,loadCart})
+function OrdersPage({cart})
 {
   const [orders, setOrders] = useState([]);
+
   useEffect(() => {
     axios.get('/api/orders?expand=products')
       .then((response) => {
         setOrders(response.data);
       });
   }, []);
-  const addToCart=async()=>
-  {
-    await axios.post('/api/cart-items?expand=products');
-    await loadCart();
-  }
+
 
     return(
         <>
@@ -52,7 +49,8 @@ function OrdersPage({cart,loadCart})
           </div>
 
           <div class="order-details-grid">
-            {order.products.map((orderproduct) => {
+              {order.products.map((orderproduct) => {
+                       
               return(
                 <Fragment key={orderproduct.product.id}>
                   <div class="product-image-container">
@@ -72,7 +70,7 @@ function OrdersPage({cart,loadCart})
               <button class="buy-again-button button-primary">
                 <img class="buy-again-icon" src="images/icons/buy-again.png" />
                 <span class="buy-again-message"
-                onClick={addToCart}
+              
                 >
                   Add to Cart</span>
               </button>
