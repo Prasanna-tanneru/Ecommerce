@@ -18,6 +18,7 @@ describe('Product component',()=>{
         render(<Product product={product}loadCart={loadCart}/>);
 
         expect(screen.getByText('Black and Gray Athletic Cotton Socks - 6 Pairs')).toBeInTheDocument();
-        expect(screen.getByText('$10.90')).toBeInTheDocument()
+        expect(screen.getByText('$10.90')).toBeInTheDocument();
+        
     });
 })
