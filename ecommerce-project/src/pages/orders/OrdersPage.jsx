@@ -6,7 +6,7 @@ import dayjs from 'dayjs';
 import {formatMoney} from '../../utils/money';
 
  
-function OrdersPage({cart})
+function OrdersPage({cart,loadCart})
 {
   const [orders, setOrders] = useState([]);
   
@@ -17,6 +17,16 @@ function OrdersPage({cart})
         setOrders(response.data);
       });
   }, []);
+  const addToCart=async(productId)=>{
+    console.log(productId);
+    await axios.post(`/api/cart-items`,{
+      productId,
+      quantity:1
+      
+    });
+   
+    await loadCart();
+  }
   
 
 
@@ -25,64 +35,64 @@ function OrdersPage({cart})
         <title>Orders</title>
         <Header cart={cart} />
 
-    <div class="orders-page">
-      <div class="page-title">Your Orders</div>
+    <div className="orders-page">
+      <div className="page-title">Your Orders</div>
 
-      <div class="orders-grid">
+      <div className="orders-grid">
         {orders.map((order)=>{
           return(
-            <>
-               <div key={order.id} class="order-container">
+            <div key={order.id} className="order-container">
 
-          <div class="order-header">
-            <div class="order-header-left-section">
-              <div class="order-date">
-                <div class="order-header-label">Order Placed:</div>
+          <div className="order-header">
+            <div className="order-header-left-section">
+              <div className="order-date">
+                <div className="order-header-label">Order Placed:</div>
                 <div>{dayjs(order.orderTimeMs).format('MMMM D, YYYY')}</div>
               </div>
-              <div class="order-total">
-                <div class="order-header-label">Total:</div>
+              <div className="order-total">
+                <div className="order-header-label">Total:</div>
                 <div>{formatMoney(order.totalCostCents)}</div>
               </div>
             </div>
 
-            <div class="order-header-right-section">
-              <div class="order-header-label">Order ID:</div>
+            <div className="order-header-right-section">
+              <div className="order-header-label">Order ID:</div>
               <div>{order.id}</div>
             </div>
           </div>
 
-          <div class="order-details-grid">
+          <div className="order-details-grid">
               {order.products.map((orderproduct) => {
                        
               return(
                 <Fragment key={orderproduct.product.id}>
-                  <div class="product-image-container">
+                  <div className="product-image-container">
               <img src={orderproduct.product.image} />
             </div>
 
-            <div class="product-details">
-              <div class="product-name">
+            <div className="product-details">
+              <div className="product-name">
                 {orderproduct.product.name}
               </div>
-              <div class="product-delivery-date">
+              <div className="product-delivery-date">
                 Arriving on: {dayjs(orderproduct.estimatedDeliveryTimeMs).format('MMMM D, YYYY')}
               </div>
-              <div class="product-quantity">
+              <div className="product-quantity">
                 Quantity: {orderproduct.quantity}
               </div>
-              <button class="buy-again-button button-primary">
-                <img class="buy-again-icon" src="images/icons/buy-again.png" />
-                <span class="buy-again-message"
-              
-                >
+              <button className="buy-again-button button-primary"
+              onClick={()=>
+                addToCart(orderproduct.product.id)
+              }>
+                <img className="buy-again-icon" src="images/icons/buy-again.png" />
+                <span className="buy-again-message">
                   Add to Cart</span>
               </button>
             </div>
 
-            <div class="product-actions">
+            <div className="product-actions">
               <a href={`/tracking/${order.id}/${orderproduct.product.id}`}>
-                <button class="track-package-button button-secondary"
+                <button className="track-package-button button-secondary"
                
                 >
                   Track package
@@ -96,7 +106,7 @@ function OrdersPage({cart})
             
           </div>
         </div>
-            </>
+            
           );
         })}
       
